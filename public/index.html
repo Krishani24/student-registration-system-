@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Registration</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 2rem auto; padding: 1rem; }
+    form { margin-bottom: 1rem; }
+    input[type="text"], input[type="email"], input[type="number"] { padding: .5rem; margin-right: .5rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { padding: .5rem; border: 1px solid #ddd; }
+    button { padding: .4rem .6rem; margin-right: .3rem; }
+    /* simple modal */
+    #edit-modal { display: none; position: fixed; left: 0; top: 0; right:0; bottom:0; background: rgba(0,0,0,0.4); }
+    #edit-modal .box { background: white; max-width: 400px; margin: 5% auto; padding: 1rem; border-radius: 4px; }
+    .modal-actions { margin-top: .5rem; }
+  </style>
+</head>
+<body>
+  <h1>Student Registration</h1>
+
+  <form id="student-form">
+    <input id="name" type="text" placeholder="Name" required />
+    <input id="email" type="email" placeholder="Email" required />
+    <input id="age" type="number" placeholder="Age" min="0" required />
+    <button type="submit">Add Student</button>
+    <button type="button" id="clear">Clear</button>
+  </form>
+
+  <div id="message"></div>
+
+  <table id="students-table">
+    <thead>
+      <tr><th>Name</th><th>Email</th><th>Age</th><th>Actions</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <!-- Edit modal -->
+  <div id="edit-modal">
+    <div class="box">
+      <h3>Edit student</h3>
+      <form id="edit-form">
+        <input type="hidden" id="edit-id" name="edit-id" />
+        <div><input id="edit-name" name="edit-name" type="text" placeholder="Name" required /></div>
+        <div><input id="edit-email" name="edit-email" type="email" placeholder="Email" required /></div>
+        <div><input id="edit-age" name="edit-age" type="number" placeholder="Age" min="0" required /></div>
+        <div class="modal-actions">
+          <button type="submit">Save</button>
+          <button id="edit-cancel" type="button">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
